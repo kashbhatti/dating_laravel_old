@@ -35,6 +35,7 @@ class RegisterAction
                 newsletterSms: $validated['newsletterSms'] ?? false,
                 newsletterPush: $validated['newsletterPush'] ?? false,
                 role: RoleEnum::CUSTOMER->value,
+                locale: $validated['locale'] ?? config('app.locale'),
             );
             $user = User::create($userDto->toArray());
 
@@ -58,6 +59,7 @@ class RegisterAction
                 lon: $profileValidated['lon'],
                 dob: $validated['dob'],
                 age: $age,
+                isSubscribed: config('app.demo_mode')
             );
 
             $profile = Profile::create($profileDto->toArray());

@@ -6,12 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\HasTranslations;
 
-class Country extends Model
+class Country extends Model implements HasMedia
 {
     use SoftDeletes;
     use HasTranslations;
+    use InteractsWithMedia;
 
     protected $guarded = [
         'id',
@@ -47,11 +50,6 @@ class Country extends Model
         return $this->hasMany(Coupon::class);
     }
 
-    public function guests(): HasMany
-    {
-        return $this->hasMany(Guest::class);
-    }
-
     /**
      * Get the languages associated with the country.
      */
@@ -66,7 +64,7 @@ class Country extends Model
     public function registerMediaCollections(): void
     {
         $this
-            ->addMediaCollection('flag_images')
+            ->addMediaCollection('flags')
             ->acceptsMimeTypes(['image/png', 'image/jpg', 'image/jpeg', 'image/gif'])
             ->singleFile()
             ->registerMediaConversions(function (): void {
@@ -75,5 +73,15 @@ class Country extends Model
                     ->width(100)
                     ->nonQueued();
             });
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function ($country) {
+            $mediaItems = $country->getMedia();
+            foreach ($mediaItems as $mediaItem) {
+                $mediaItem->delete();
+            }
+        });
     }
 }

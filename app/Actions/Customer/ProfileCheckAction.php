@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class ProfileCheck
  * Author: Kashif Bhatti
@@ -17,7 +18,7 @@ class ProfileCheckAction
 {
     private bool $isComplete;
 
-    public function __construct(int $memberId)
+    public function __construct(User $user)
     {
         $location = new Location();
         $height = new Height();
@@ -27,9 +28,8 @@ class ProfileCheckAction
         $height->succeedWith($mainInformation);
 
         try {
-            $location->check(new ProfileStatus($memberId));
+            $location->check(new ProfileStatus($user));
 
-            $user = User::whereId($memberId)->with('profile')->firstOrFail();
             $user->profile->is_profile_complete = true;
             $user->profile->save();
             $this->isComplete = true;

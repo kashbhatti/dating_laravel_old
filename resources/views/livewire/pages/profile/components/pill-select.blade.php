@@ -27,10 +27,11 @@ new class extends Component {
 
     public function saveAnswer(int $choiceId, QuestionTypeEnum $questionType): void
     {
-        $saveAnswer = new SaveMainProfileAnswerAction($choiceId, Auth::id(), $questionType);
+        $user = auth()->user();
+        $saveAnswer = new SaveMainProfileAnswerAction($choiceId, $user, $questionType);
 
         if ($saveAnswer->handle()) {
-            Flux::toast(text: "Answer Saved",
+            Flux::toast(text: __('notification.answer_saved'),
                 variant: 'success');
         }
     }

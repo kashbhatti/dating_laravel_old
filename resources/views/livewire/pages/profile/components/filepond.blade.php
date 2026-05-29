@@ -47,7 +47,7 @@ new class extends Component {
                     type="file"
                     x-ref="upload"
                     multiple
-                    accept="image/png, image/jpeg, image/jpg, image/webp, image/avif, image/heic"
+                    accept="image/png, image/jpeg, image/jpg, image/webp, image/avif, image/heic, image/heif"
                     class="hover:cursor-pointer"
                 >
             </div>
@@ -114,6 +114,8 @@ new class extends Component {
                                     // Example: if the filename ends with .heic, force image/heic
                                     if (source && source.name && /\.heic$/i.test(source.name)) {
                                         resolve('image/heic');
+                                    } else if (source && source.name && /\.heif$/i.test(source.name)) {
+                                        resolve('image/heif');
                                     } else {
                                         resolve(type);
                                     }
@@ -122,7 +124,7 @@ new class extends Component {
 
                             // Create pond
                             this.pond = window.FilePond.create(this.$refs.upload, {
-                                acceptedFileTypes: ["image/jpg","image/jpeg","image/png","image/webp","image/avif","image/heic"],
+                                acceptedFileTypes: ["image/jpg","image/jpeg","image/png","image/webp","image/avif","image/heic","image/heif"],
                                 allowMultiple: true,
                                 imageTransformOutputMimeType: "image/jpeg",
                                 imageTransformOutputQuality: {{ config('filesystems.quality') }},
@@ -132,11 +134,12 @@ new class extends Component {
                                 labelMaxFileSizeExceeded: {!! json_encode(__('filepond.max_file_size_exceeded')) !!},
                                 labelMaxFileSize: {!! json_encode(__('filepond.max_file_size')) !!},
                                 instantUpload: false,
+                                allowImageResize: true,
                                 allowProcess: false,
                                 credits: false,
                                 dropValidation: false,
-                                dropOnPage: false,
-                                allowImageTransform: false,
+                                dropOnPage: true,
+                                allowImageTransform: true,
                                 allowFileEncode: true,
                                 allowImagePreview: true,
                                 allowImageCrop: true,
@@ -179,20 +182,29 @@ new class extends Component {
                                             request.send(formData);
                                         };
 
-                                        if (file.name.toLowerCase().indexOf('.heic') !== -1) {
-                                            console.log("Converting HEIC to JPEG...");
-                                            heic2any({
-                                                blob: file,
-                                                toType: "image/jpeg",
-                                                quality: {{ config('filesystems.compression') }},
-                                            }).then((convertedBlob) => {
-                                                const newFileName = file.name.replace(/\.heic$/i, ".jpg");
-                                                const convertedFile = new File([convertedBlob], newFileName, { type: "image/jpeg" });
-                                                processFile(convertedFile);
-                                            }).catch((error) => {
-                                                console.error("HEIC conversion failed:", error);
-                                                error("HEIC conversion failed");
-                                            });
+                                        if (file.name.toLowerCase().indexOf('.heic') !== -1 || file.name.toLowerCase().indexOf('.heif') !== -1) {
+                                            // heic-to library API (works with both HEIC and HEIF)
+                                            const converter = window.heic2any || window.HeicTo;
+
+                                            if (converter) {
+                                                // console.log('Converting HEIC/HEIF to JPEG...');
+                                                converter({
+                                                    blob: file,
+                                                    type: "image/jpeg",
+                                                    quality: 0.3
+                                                }).then((convertedBlob) => {
+                                                    // console.log('Conversion successful, blob size:', convertedBlob.size);
+                                                    const newFileName = file.name.replace(/\.(heic|heif)$/i, ".jpg");
+                                                    const convertedFile = new File([convertedBlob], newFileName, { type: "image/jpeg" });
+                                                    processFile(convertedFile);
+                                                }).catch((err) => {
+                                                    console.error("HEIC/HEIF conversion failed:", err);
+                                                    error("HEIC/HEIF conversion failed: " + err);
+                                                });
+                                            } else {
+                                                error("HEIC converter not loaded");
+                                                console.error("heic-to library not available");
+                                            }
                                         } else {
                                             processFile(file);
                                         }
@@ -240,7 +252,6 @@ new class extends Component {
 
                     startUpload() {
                         if (!this.pond) return;
-                        console.log("Starting upload of files...");
                         this.pond.processFiles();
                         this.isLoading = true;
                     },

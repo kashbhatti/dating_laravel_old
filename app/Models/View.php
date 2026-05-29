@@ -2,23 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class View extends Model
+class View extends Pivot
 {
+    protected $table = 'views';
+
+    public $incrementing = false;
+
     protected $guarded = [
         'created_at',
         'updated_at',
     ];
 
-    /**
-     * Configure the model to point to the correct shard table & connection.
-     */
-    public function useShard(int $memberId): self
-    {
-        $shardId = $memberId % config('database.shards.views'); // configurable
-        $this->setConnection("views_shard_{$shardId}");
-        $this->setTable("views_{$shardId}");
-        return $this;
-    }
+    protected $casts = [
+        'read_at' => 'datetime',
+        'email_sent_at' => 'datetime',
+    ];
 }

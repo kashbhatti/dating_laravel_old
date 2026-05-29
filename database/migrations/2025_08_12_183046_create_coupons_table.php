@@ -14,7 +14,7 @@ return new class () extends Migration {
             $table->id();
             $table->foreignId('country_id')->constrained();
             $table->foreignId('currency_id')->constrained();
-            $table->foreignId('user_id')->nullable()->constrained(); //gesture of goodwill, not required for coupon creation
+            $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete(); //gesture of goodwill, not required for coupon creation
             $table->decimal('discount');
             $table->boolean('is_percentage')->default(true); //false for fixed amount discount
             $table->enum('duration', ['day', 'week', 'month', '3 months', '6 months', 'year'])->default('day');

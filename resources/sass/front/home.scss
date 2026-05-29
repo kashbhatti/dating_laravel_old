@@ -1,0 +1,14 @@
+@import '../app';
+
+.data-checked\:bg-\(--color-accent\) {
+    &[data-checked] {
+        background-color: oklch(0.54 0 0);
+    }
+}
+
+body, html.dark body {
+    background-image: url('/public/images/home.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}

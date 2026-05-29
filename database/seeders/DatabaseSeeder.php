@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UserSeeder::class);
         $this->call(LanguageAdminSeeder::class);
         $this->call(LanguageFrontSeeder::class);
+        $this->call(ReportReasonSeeder::class);
     }
 }

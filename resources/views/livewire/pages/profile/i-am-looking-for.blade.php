@@ -21,7 +21,7 @@ new class extends Component {
         Cache::put('user.' . Auth::user()->id . '.min_age', $this->minAge, now()->addDay());
         Cache::put('user.' . Auth::user()->id . '.max_age', $this->maxAge, now()->addDay());
 
-        Flux::toast(text: "Answer Saved",
+        Flux::toast(text: __('notification.answer_saved'),
             variant: 'success');
     }
 
@@ -30,11 +30,11 @@ new class extends Component {
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('I am looking for') }}
+            {{ __('ui.looking_for') }}
         </h2>
 
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __("Update the age group you are interested in.") }}
+            {{ __('ui.looking_for_update') }}
         </p>
     </header>
 
@@ -87,66 +87,6 @@ new class extends Component {
         </div>
 
     </div>
-
-    <style>
-        .range-slider-thumb {
-            pointer-events: none;
-        }
-
-        .range-slider-thumb::-webkit-slider-thumb {
-            appearance: none;
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: #ec4899;
-            cursor: pointer;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            pointer-events: auto;
-            position: relative;
-            margin-top: -15px;
-        }
-
-        .range-slider-thumb::-moz-range-thumb {
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: #ec4899;
-            cursor: pointer;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            pointer-events: auto;
-            margin-top: -15px;
-        }
-
-        .dark .range-slider-thumb::-webkit-slider-thumb {
-            border: 2px solid #374151;
-        }
-
-        .dark .range-slider-thumb::-moz-range-thumb {
-            border: 2px solid #374151;
-        }
-
-        .range-min {
-            z-index: 1;
-        }
-
-        .range-max {
-            z-index: 2;
-        }
-
-        .range-active {
-            z-index: 3 !important;
-        }
-
-        .dark .distance-slider-thumb::-webkit-slider-thumb {
-            border: 2px solid #374151;
-        }
-
-        .dark .distance-slider-thumb::-moz-range-thumb {
-            border: 2px solid #374151;
-        }
-    </style>
 
     <script>
         function debounce(func, wait) {

@@ -42,11 +42,11 @@ new class extends Component {
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Home Life') }}
+            {{ __('ui.home_life') }}
         </h2>
 
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __("Update your home life details.") }}
+            {{ __('ui.home_life_update') }}
         </p>
     </header>
 

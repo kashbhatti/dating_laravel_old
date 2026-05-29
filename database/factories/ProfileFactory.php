@@ -35,7 +35,7 @@ class ProfileFactory extends Factory
             'latitude' => 51.50744560, // Example latitude for London
             'longitude' => -0.12776530, // Example longitude for London
             'country_id' => Country::whereIso('GB')->first()->id,
-            'profile_score' => $this->faker->numberBetween(10, 500),
+            'profile_score' => $this->faker->numberBetween(10, 100),
             'is_active' => true,
             'is_verified' => (bool)random_int(0, 1),
             'is_subscribed' => (bool)random_int(0, 1),

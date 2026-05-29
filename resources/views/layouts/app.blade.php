@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Dating App') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -20,15 +20,19 @@
         <link href="{{ asset('android-chrome-192x192.png') }}" rel="icon" sizes="192x192" />
         <link href="{{ asset('favicon-32x32.png') }}" rel="icon" sizes="32x32" />
         <link href="{{ asset('favicon-16x16.png') }}" rel="icon" sizes="16x16" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.0.7/dist/css/splide.min.css">
-        <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.0.7/dist/js/splide.min.js"></script>
         <!-- Scripts -->
         @fluxAppearance
         @vite(['resources/sass/front/app.scss', 'resources/js/front/app.js'])
     </head>
-    <body class="font-sans antialiased">
-    <livewire:layout.navigation />
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <x-ga />
+    <body class="font-sans antialiased flex flex-col min-h-screen">
+    <div class="flex-1 flex flex-col">
+        <nav>
+            <livewire:layout.navigation
+                :category="request()->route('category')"
+                :post="request()->route('post')"
+            />
+        </nav>
 
             <!-- Page Heading -->
             @if (isset($header))
@@ -41,10 +45,11 @@
             @endif
 
             <!-- Page Content -->
-            <main>
+            <main class="flex-1">
                 {{ $slot }}
             </main>
-        </div>
+        <livewire:layout.footer />
+    </div>
     @fluxScripts
     @persist('toast')
     <flux:toast />

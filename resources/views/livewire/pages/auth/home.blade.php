@@ -1,10 +1,8 @@
 <?php
 
 use App\Actions\Customer\CitySearchAction;
-use App\DataTransferObjects\ProfileDto;
 use App\DataTransferObjects\NominatimDto;
 use App\Models\Country;
-use App\Models\Guest;
 use App\Models\Language;
 use App\Models\User;
 use App\Support\Ip;
@@ -262,9 +260,15 @@ new #[Layout('layouts.guest')] class extends Component {
                 <x-secondary-button wire:click.prevent="clear">
                     {{ __('ui.clear') }}
                 </x-secondary-button>
-                <x-primary-button>
-                    {{ __('ui.continue') }}
-                </x-primary-button>
+                <div class="flex gap-2 items-center">
+                    <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
+                       href="{{ route('login') }}" wire:navigate>
+                        {{ __('ui.already_registered') }}
+                    </a>
+                    <x-primary-button>
+                        {{ __('ui.continue') }}
+                    </x-primary-button>
+                </div>
             </div>
         </div>
     </form>

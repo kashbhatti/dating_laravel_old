@@ -24,7 +24,7 @@ return new class () extends Migration {
             $table->boolean('newsletter_email')->default(false);
             $table->boolean('newsletter_sms')->default(false);
             $table->boolean('newsletter_push')->default(false);
-            $table->enum('status', ['active', 'under review', 'reported', 'banned'])->default('active'); //update this in cron or admin
+            $table->enum('status', ['active', 'under review', 'reported', 'banned'])->default('active');
             $table->string('locale', 8)->default(config('app.locale')); //en
             $table->rememberToken();
             $table->timestamp('last_logged_in_at')->nullable();
@@ -39,7 +39,7 @@ return new class () extends Migration {
 
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
+            $table->foreignId('user_id')->nullable()->index()->constrained()->cascadeOnDelete();
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
             $table->longText('payload');

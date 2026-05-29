@@ -60,21 +60,21 @@ new class extends Component {
     public function saveHeight(): void
     {
         $this->validate([
-            'height' => ['required', 'integer', 'min:130', 'max:250'],
+            'height' => ['required', 'integer', 'min:140', 'max:210'],
         ]);
 
         $saveHeight = new SaveHeightAction();
-        if ($saveHeight->handle($this->height, Auth::id())) {
-            Flux::toast(text: "Profile Saved",
+        if ($saveHeight->handle($this->height, $this->user)) {
+            Flux::toast(text: __('notification.profile_saved'),
                 variant: 'success');
         }
     }
 
     public function saveAnswer(int $choiceId, string $questionType): void
     {
-        $saveAnswer = new SaveMainProfileAnswerAction($choiceId, Auth::id(), $questionType);
+        $saveAnswer = new SaveMainProfileAnswerAction($choiceId, $this->user, $questionType);
         if ($saveAnswer->handle()) {
-            Flux::toast(text: "Answer Saved",
+            Flux::toast(text: __('notification.answer_saved'),
                 variant: 'success');
         }
     }
@@ -84,11 +84,11 @@ new class extends Component {
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Profile Information') }}
+            {{ __('ui.profile_information') }}
         </h2>
 
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __("Update your profile information.") }}
+            {{ __('ui.profile_update') }}
         </p>
     </header>
 
@@ -108,7 +108,7 @@ new class extends Component {
             <flux:input type="number" label="{{ __('ui.height') }}" wire:model="height" class="mb-1" required/>
             <span x-text="getFeetInches()"></span>
 
-            <div class="h-8 mt-1">
+            <div class="h-8 mt-4">
                 <flux:button type="submit" class="cursor-pointer" variant="primary"
                              color="zinc">{{ __('ui.save') }}</flux:button>
             </div>

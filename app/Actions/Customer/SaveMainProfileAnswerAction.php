@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class SaveMainProfileAnswer
  * Author: Kashif Bhatti
@@ -9,11 +10,13 @@ namespace App\Actions\Customer;
 
 use App\Enums\QuestionTypeEnum;
 use App\Models\ProfileChoice;
+use App\Models\User;
 
 class SaveMainProfileAnswerAction
 {
-    public function __construct(private readonly int $choiceId, private readonly int $userId, private readonly QuestionTypeEnum $questionType)
-    {}
+    public function __construct(private readonly int $choiceId, private readonly User $user, private readonly QuestionTypeEnum $questionType)
+    {
+    }
 
     public function handle(): bool
     {
@@ -27,13 +30,13 @@ class SaveMainProfileAnswerAction
 
         // Check if the user has already selected this choice
         $existingAnswer = $choice->profileAnswers
-            ->where('user_id', $this->userId)
+            ->where('user_id', $this->user->id)
             ->first();
 
         $otherChoices = ProfileChoice::query()
             ->where('profile_question_id', $choice->profile_question_id)
             ->whereHas('profileAnswers', function ($query) {
-                $query->where('user_id', $this->userId);
+                $query->where('user_id', $this->user->id);
             })
             ->whereNot('id', $this->choiceId)
             ->with('profileAnswers')
@@ -54,7 +57,7 @@ class SaveMainProfileAnswerAction
 
                 foreach ($otherChoices as $otherChoice) {
                     $otherAnswer = $otherChoice->profileAnswers
-                        ->where('user_id', $this->userId)
+                        ->where('user_id', $this->user->id)
                         ->first();
 
                     if (filled($otherAnswer)) {
@@ -65,10 +68,10 @@ class SaveMainProfileAnswerAction
 
             // If the answer does not exist, create it (toggle on)
             $choice->profileAnswers()->create([
-                'user_id' => $this->userId,
+                'user_id' => $this->user->id,
             ]);
 
-            new ProfileCheckAction($this->userId);
+            new ProfileCheckAction($this->user);
 
             return true;
         }

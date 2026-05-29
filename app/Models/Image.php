@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MemberPhotoService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
@@ -62,16 +63,25 @@ class Image extends Model implements HasMedia
     protected static function booted(): void
     {
         static::creating(function (Image $image) {
+            // If caller set sort_order explicitly, respect it
             if (!is_null($image->sort_order)) {
                 return;
             }
 
+            // If no user_id yet, do nothing (or throw)
             if (!$image->user_id) {
                 return;
             }
 
             $max = static::where('user_id', $image->user_id)->max('sort_order');
             $image->sort_order = is_null($max) ? 0 : ($max + 1);
+        });
+
+        static::deleting(function (Image $image) {
+            if ($image->getFirstMedia('profile_images') !== null) {
+                $image->getFirstMedia('profile_images')->delete();
+            }
+            MemberPhotoService::deleteConversions($image->id);
         });
     }
 }

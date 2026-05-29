@@ -21,12 +21,13 @@
         <link href="{{ asset('favicon-16x16.png') }}" rel="icon" sizes="16x16" />
 
         @fluxAppearance
-        @vite(['resources/sass/front/app.scss', 'resources/js/front/app.js'])
+        @vite(['resources/sass/front/home.scss', 'resources/js/front/app.js'])
     </head>
+    <x-ga />
     <body class="font-sans text-gray-900 antialiased">
     <livewire:layout.navigation />
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
+        <div class="min-h-screen flex flex-col content-between sm:justify-center items-center pt-6 sm:pt-0">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg ring-1 ring-gray-300 dark:ring-gray-900">
                 <div class="flex justify-center">
                     <a href="/" wire:navigate>
                         <img src="{{ asset('images/logo-dark.png') }}" alt="{{ __('Dating App Logo') }}" class="hidden dark:block">
@@ -36,6 +37,7 @@
                 {{ $slot }}
             </div>
         </div>
+        <livewire:layout.footer />
     @fluxScripts
     @persist('toast')
     <flux:toast />

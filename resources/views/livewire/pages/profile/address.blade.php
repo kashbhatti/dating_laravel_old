@@ -99,7 +99,7 @@ new class extends Component {
         $this->citySearch = '';
         $this->cityData = [];
 
-        Flux::toast(text: "Address Saved",
+        Flux::toast(text: __('notification.address_saved'),
             variant: 'success');
     }
 }; ?>
@@ -107,24 +107,24 @@ new class extends Component {
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Profile Address') }}
+            {{ __('ui.profile_address') }}
         </h2>
 
         <p class="mt-1 mb-2 text-base text-gray-600 dark:text-gray-400">
-            {{ __("Current location.") }}
+            {{ __('ui.profile_address') }}
         </p>
     </header>
 
     <div class="space-y-2">
         <div>
-            <p class="text-gray-600 dark:text-gray-400 text-base"><span>City</span> - <span class="text-white">{{ $oldCity }}</span></p>
-            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4"><span>Approximate location</span>
+            <p class="text-gray-600 dark:text-gray-400 text-base"><span>{{ __('ui.city') }}</span> - <span class="text-white">{{ $oldCity }}</span></p>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4"><span>{{ __('ui.approx_location') }}</span>
                 - {{ $oldLocation }}</p>
             <flux:separator/>
         </div>
 
         <div>
-            <p class="text-base font-bold mt-4 mb-2">Update your location</p>
+            <p class="text-base font-bold mt-4 mb-2">{{ __('ui.update_location') }}</p>
             <x-input-label class="mb-2" for="city_select" :value="__('ui.your_town')"/>
             <flux:select
                 variant="combobox"
@@ -151,7 +151,7 @@ new class extends Component {
                     </flux:select.option>
                 @empty
                     @if (mb_strlen($this->citySearch) >= 3)
-                        <flux:select.option disabled>No results</flux:select.option>
+                        <flux:select.option disabled>{{ __('ui.no_results') }}</flux:select.option>
                     @endif
                 @endforelse
                 @if (count($this->cityData))

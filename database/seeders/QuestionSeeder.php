@@ -166,6 +166,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 0,
                 'show_question' => true,
                 'is_required' => false,
+                'is_filter_question' => true,
+                'filter_sort_order' => 1,
             ],
             [
                 'name' => ['en' => 'Nationality', 'en-us' => 'Nationality', 'fr-fr' => 'Nationalité', 'de-de' => 'Nationalität', 'es-es' => 'Nacionalidad', 'it-it' => 'Nazionalità', 'nl-nl' => 'Nationaliteit', 'sv-se' => 'Nationalitet', 'pt-pt' => 'Nacionalidade'],
@@ -193,6 +195,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 3,
                 'show_question' => true,
                 'is_required' => false,
+                'is_filter_question' => true,
+                'filter_sort_order' => 3,
             ],
             [
                 'name' => ['en' => 'I think marriage is...', 'en-us' => 'I think marriage is...', 'fr-fr' => 'Je pense que le mariage est...', 'de-de' => 'Ich denke, dass die Ehe...', 'es-es' => 'Creo que el matrimonio es...', 'it-it' => 'Penso che il matrimonio sia...', 'nl-nl' => 'Ik denk dat het huwelijk is...', 'sv-se' => 'Jag tycker att äktenskap är...', 'pt-pt' => 'Eu acho que o casamento é...'],
@@ -211,6 +215,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 1,
                 'show_question' => true,
                 'is_required' => false,
+                'is_filter_question' => true,
+                'filter_sort_order' => 0,
             ],
             [
                 'name' => ['en' => 'I live...', 'en-us' => 'I live...', 'fr-fr' => 'Je vis...', 'de-de' => 'Ich lebe...', 'es-es' => 'Vivo...', 'it-it' => 'Vivo...', 'nl-nl' => 'Ik woon...', 'sv-se' => 'Jag bor...', 'pt-pt' => 'Eu vivo...'],
@@ -247,6 +253,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 0,
                 'show_question' => true,
                 'is_required' => false,
+                'is_filter_question' => true,
+                'filter_sort_order' => 4,
             ],
             [
                 'name' => ['en' => 'Sports', 'en-us' => 'Sports', 'fr-fr' => 'Sports', 'de-de' => 'Sportarten', 'es-es' => 'Deportes', 'it-it' => 'Sport', 'nl-nl' => 'Sporten', 'sv-se' => 'Sporter', 'pt-pt' => 'Desportos'],
@@ -256,6 +264,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 1,
                 'show_question' => true,
                 'is_required' => false,
+                'is_filter_question' => true,
+                'filter_sort_order' => 5,
             ],
             [
                 'name' => ['en' => 'Entertainment', 'en-us' => 'Entertainment', 'fr-fr' => 'Divertissement', 'de-de' => 'Unterhaltung', 'es-es' => 'Entretenimiento', 'it-it' => 'Intrattenimento', 'nl-nl' => 'Entertainment', 'sv-se' => 'Underhållning', 'pt-pt' => 'Entretenimento'],
@@ -312,6 +322,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 1,
                 'show_question' => false,
                 'is_required' => true,
+                'is_filter_question' => true,
+                'filter_sort_order' => 2,
             ],
             [
                 'name' => ['en' => 'Smoke', 'en-us' => 'Smoke', 'fr-fr' => 'Fumer', 'de-de' => 'Rauchen', 'es-es' => 'Fumar', 'it-it' => 'Fumare', 'nl-nl' => 'Roken', 'sv-se' => 'Röka', 'pt-pt' => 'Fumar'],
@@ -321,6 +333,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 2,
                 'show_question' => false,
                 'is_required' => true,
+                'is_filter_question' => true,
+                'filter_sort_order' => 8,
             ],
             [
                 'name' => ['en' => 'Has children', 'en-us' => 'Has kids', 'fr-fr' => 'A des enfants', 'de-de' => 'Hat Kinder', 'es-es' => 'Tiene hijos', 'it-it' => 'Ha figli', 'nl-nl' => 'Heeft kinderen', 'sv-se' => 'Har barn', 'pt-pt' => 'Tem filhos'],
@@ -330,6 +344,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 3,
                 'show_question' => false,
                 'is_required' => true,
+                'is_filter_question' => true,
+                'filter_sort_order' => 6,
             ],
             [
                 'name' => ['en' => 'Want children', 'en-us' => 'Want kids', 'fr-fr' => 'Veut des enfants', 'de-de' => 'Will Kinder', 'es-es' => 'Quiere hijos', 'it-it' => 'Vuole figli', 'nl-nl' => 'Wil kinderen', 'sv-se' => 'Vill ha barn', 'pt-pt' => 'Quer filhos'],
@@ -339,6 +355,8 @@ class QuestionSeeder extends Seeder
                 'sort_order' => 4,
                 'show_question' => false,
                 'is_required' => true,
+                'is_filter_question' => true,
+                'filter_sort_order' => 7,
             ],
             [
                 'name' => ['en' => 'Looking for', 'en-us' => 'Looking for', 'fr-fr' => 'Cherche', 'de-de' => 'Suche', 'es-es' => 'Buscando', 'it-it' => 'Sto cercando', 'nl-nl' => 'Op zoek naar', 'sv-se' => 'Letar efter', 'pt-pt' => 'À procura de'],// true love, meet new people etc.

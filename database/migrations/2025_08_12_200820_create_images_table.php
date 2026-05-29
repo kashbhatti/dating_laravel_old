@@ -12,9 +12,9 @@ return new class () extends Migration {
     {
         Schema::create('images', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->unsignedTinyInteger('sort_order')->default(0); // to sort images in the order they should be displayed
-            $table->boolean('is_approved')->default(true); // to indicate if the image has been approved by an admin
+            $table->boolean('is_approved')->default(false); // to indicate if the image has been approved by an admin
             $table->timestamps();
         });
     }

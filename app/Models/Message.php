@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Crypt;
 
 class Message extends Model
 {
@@ -31,8 +32,16 @@ class Message extends Model
         return $this->belongsTo(User::class, 'recipient_user_id');
     }
 
-    public function notifications(): MorphMany
+    public function chat(): BelongsTo
     {
-        return $this->morphMany(Notification::class, 'notifiable');
+        return $this->belongsTo(Chat::class, 'chat_id');
+    }
+
+    protected function message(): Attribute
+    {
+        return Attribute::make(
+            get: fn (string $value) => Crypt::decryptString(strip_tags($value)),
+            set: fn (string $value) => Crypt::encryptString(strip_tags($value)),
+        );
     }
 }

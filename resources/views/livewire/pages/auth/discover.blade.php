@@ -22,11 +22,12 @@
         </h2>
     </x-slot>
 
-    <div class="py-12 flex justify-center w-full">
+    <div class="py-12 flex justify-center max-w-7xl sm:px-6 lg:px-8 w-full mx-auto">
         <div
-            class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-2xl w-full md:w-2/3 sm:mx-12 md:mx-0">
+            class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-2xl w-full ring-1 ring-gray-300 dark:ring-gray-900">
             <div class="p-6 text-gray-900 dark:text-gray-100 flex flex-col sm:flex-row justify-center">
-                <section x-ref="splide" class="splide px-14 w-full sm:w-1/2" aria-label="Member Images"
+                @if (filled($member))
+                <section wire:ignore x-ref="splide" class="splide px-14 w-full sm:w-1/2" aria-label="Member Images"
                          wire:key="splide-{{ data_get($member, 'id', 'none') }}">
                     <div class="splide__track">
                         <ul class="splide__list">
@@ -43,11 +44,27 @@
                     </div>
                 </section>
                 <div class="sm:w-1/2 px-12">
-                    <h2 class="text-xl font-bold">
-                        <a title="{{ __('View Profile') }}"
-                           href="{{ route('member.profile', ['member' => $member->id]) }}"
-                           wire:navigate>{{ $member->first_name }}</a>
-                    </h2>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xl font-bold">
+                            <a title="{{ __('View Profile') }}"
+                               href="{{ route('member.profile', ['member' => $member->id]) }}"
+                               wire:navigate>{{ $member->first_name }}</a>
+                        </h2>
+                        @if ($member->profile->is_verified)
+                            <!-- Verified Badge -->
+                            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" fill="#1D9BF0" stroke="#1D9BF0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 12.75L11.25 15 15 9.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        @endif
+
+                        @if ($member->is_online)
+                            <!-- Online Indicator -->
+                            <div class="relative flex-shrink-0">
+                                <div class="w-3 h-3 bg-green-400 rounded-full shadow-lg" style="box-shadow: 0 0 8px 2px rgba(74, 222, 128, 0.6);"></div>
+                            </div>
+                        @endif
+                    </div>
                     <h3>{{ __('ui.age') }} {{ $member->profile->age }}, {{ $member->profile->city }}</h3>
 
                     <div class="my-4 space-y-2">
@@ -67,6 +84,9 @@
                     </div>
                 </div>
             </div>
+            @else
+                <p>No more members to discover!</p>
+            @endif
         </div>
     </div>
 </div>

@@ -24,7 +24,7 @@ new class extends Component {
             ['answer' => $validated['answer']]
         );
 
-        Flux::toast(text: "Answer Saved",
+        Flux::toast(text: __('notification.answer_saved'),
             variant: 'success');
     }
 }; ?>

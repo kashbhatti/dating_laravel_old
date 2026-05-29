@@ -37,7 +37,7 @@ new class extends Component {
             'user_id' => $this->userId,
         ]);
 
-        Flux::toast(text: "Answer Saved",
+        Flux::toast(text: __('notification.answer_saved'),
             variant: 'success');
     }
 }; ?>

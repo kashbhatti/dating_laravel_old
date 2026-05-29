@@ -69,9 +69,11 @@ class LanguageSeeder extends Seeder
         //limited number of languages for testing purposes
         if (App::runningUnitTests()) {
             $languages = array_filter($languages, function ($language) {
-                return in_array($language['locale'], ['en', 'fr-fr']);
+                return in_array($language['locale'], ['en', 'en-us']);
             });
         }
+
+        $disk = config('filesystems.default');
 
         foreach ($languages as $language) {
             $languageObject = Language::create([
@@ -85,6 +87,109 @@ class LanguageSeeder extends Seeder
             if ($language['locale'] === 'en') {
                 $country = Country::whereIso('GB')->first();
                 $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/uk.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'fr-fr') {
+                $country = Country::whereIso('FR')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/fra.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'de-de') {
+                $country = Country::whereIso('DE')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/de.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'es-es') {
+                $country = Country::whereIso('ES')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/spain.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'pt-pt') {
+                $country = Country::whereIso('PT')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/port.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'nl-nl') {
+                $country = Country::whereIso('NL')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/neth.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'en-us') {
+                $country = Country::whereIso('US')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/usa.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'it-it') {
+                $country = Country::whereIso('IT')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/ita.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
+            }
+
+            if ($language['locale'] === 'sv-se') {
+                $country = Country::whereIso('SE')->first();
+                $languageObject->countries()->attach($country->id);
+
+                $pathToFile = public_path("sample_images/flags/swe.png");
+
+                $languageObject
+                    ->addMedia($pathToFile)
+                    ->preservingOriginal()
+                    ->toMediaCollection('flags', $disk);
             }
         }
     }

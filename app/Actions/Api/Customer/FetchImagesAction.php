@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class FetchImagesAction
  * Author: Kashif Bhatti
@@ -13,7 +14,8 @@ use App\Models\Image;
 class FetchImagesAction implements FetchImagesInterface
 {
     public function __construct(private int $userId)
-    {}
+    {
+    }
 
     public function fetchImages()
     {

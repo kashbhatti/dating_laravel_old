@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class MemberPhotoService
  * Author: Kashif Bhatti
@@ -10,8 +11,10 @@ namespace App\Services;
 use App\Http\Requests\Api\UploadPhotosRequest;
 use App\Interfaces\FetchImagesInterface;
 use App\Models\Image;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class MemberPhotoService
 {
@@ -44,10 +47,6 @@ class MemberPhotoService
         $image = Image::find($imageId);
 
         if ($image) {
-            if ($image->getFirstMedia('profile_images') !== null) {
-                $image->getFirstMedia('profile_images')->delete();
-            }
-
             //reorder remaining images
             Image::where('user_id', $userId)
                 ->where('id', '!=', $image->id)
@@ -154,12 +153,25 @@ class MemberPhotoService
                 'id' => $image->id,
                 'sm' => $image->getFirstMediaUrl('profile_images', 'sm'),
                 'md' => $image->getFirstMediaUrl('profile_images', 'md'),
-                'created_at' => $image->created_at,
+                'created_at' => Carbon::parse($image->created_at)->format('j/n/Y H:i'),
                 'sort_order' => $image->sort_order,
                 'approved' => (int)$image->is_approved,
             ];
         }
 
         return [$imagesArr, $uploadedImagesCount];
+    }
+
+    public static function deleteConversions(int $imageId): void
+    {
+        $disk = config('filesystems.default');
+
+        $folder = sprintf(
+            'media/%s/profile_images/%d/',
+            config('app.env'),
+            $imageId
+        );
+        // This will delete original + conversions
+        Storage::disk($disk)->deleteDirectory($folder);
     }
 }

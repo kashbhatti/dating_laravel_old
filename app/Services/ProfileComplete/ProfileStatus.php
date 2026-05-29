@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class ProfileStatus
  * Author: Kashif Bhatti
@@ -22,9 +23,9 @@ class ProfileStatus
     public bool $height;
     public bool $mainInformation;
 
-    public function __construct(int $memberId)
+    public function __construct(User $user)
     {
-        $this->user = User::whereId($memberId)->with('profile')->firstOrFail();
+        $this->user = $user;
         $this->location = $this->checkLocation();
         $this->height = $this->checkHeight();
         $this->mainInformation = $this->checkMainInformation();
@@ -72,8 +73,7 @@ class ProfileStatus
                 ->where('type', 'single choice')
                 ->orderBy('sort_order')
                 ->with([
-                    // Load answers on the choices, filtered to the current user and morph type
-                    'profileChoices.profileAnswers' => fn($q) => $q
+                    'profileChoices.profileAnswers' => fn ($q) => $q
                         ->where('user_id', $this->user->id)
                         ->whereHasMorph('answerable', [ProfileChoice::class]),
                 ]);

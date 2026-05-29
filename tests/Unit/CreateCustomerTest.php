@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CreateCustomerTest.php
  * Author: Kashif Bhatti
@@ -12,14 +13,16 @@ use Illuminate\Support\Facades\Hash;
 
 test('can create a new customer', function () {
 
-    $action = new RegisterAction();
+    $registerAction = new RegisterAction();
+    $password = Hash::make('password123');
+    $dob = now()->subYears(25);
 
     $userData = [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
         'email' => fake()->unique()->safeEmail(),
-        'password' => Hash::make('password123'),
-        'dob' => now()->subYears(25),
+        'password' => $password,
+        'dob' => $dob,
         'newsletterEmail' => false,
         'newsletterSms' => false,
         'newsletterPush' => false,
@@ -38,9 +41,31 @@ test('can create a new customer', function () {
         'lon' => -0.12776530, // Example longitude for London
     ];
 
-    $user = $action->handle($userData, $profileData);
+    $user = $registerAction->handle($userData, $profileData);
 
-    expect($user)->whereNotNull('id')
+    $this->expect($user)->whereNotNull('id')
         ->and($user->first_name)->toBe($userData['first_name'])
         ->and($user->email)->toBe($userData['email']);
+
+    $data = [
+        'first_name' => $userData['first_name'],
+        'last_name' => $userData['last_name'],
+        'email' => $userData['email'],
+        'password' => $password,
+    ];
+    $this->assertDatabaseHas('users', $data);
+
+    $data = [
+        'dob' => \Carbon\Carbon::parse($dob)->format('Y-m-d'),
+        'sex' => $profileData['sex'],
+        'sexual_preference' => $profileData['interestedIn'],
+        'age' => 25,
+        'min_age' => $profileData['fromAge'],
+        'max_age' => $profileData['toAge'],
+        'city' => $profileData['city'],
+        'latitude' => $profileData['lat'],
+        'longitude' => $profileData['lon'],
+        'country_id' => $profileData['country_id'],
+    ];
+    $this->assertDatabaseHas('profiles', $data);
 });

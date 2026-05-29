@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Dating App') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -21,13 +21,15 @@
         <link href="{{ asset('favicon-32x32.png') }}" rel="icon" sizes="32x32" />
         <link href="{{ asset('favicon-16x16.png') }}" rel="icon" sizes="16x16" />
         <!-- Scripts -->
+        <script src="{{ asset('js/filepond/heic-to.js') }}"></script>
         @fluxAppearance
         @vite(['resources/sass/front/app.scss', 'resources/js/front/app.js', 'resources/js/filepond-boot.js'])
         @stack('styles')
     </head>
+    <x-ga />
     <body class="font-sans antialiased">
     <livewire:layout.navigation />
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+        <div class="min-h-screen">
 
             <!-- Page Heading -->
             @if (isset($header))
@@ -43,6 +45,7 @@
             <main>
                 {{ $slot }}
             </main>
+            <livewire:layout.footer />
         </div>
     @fluxScripts
     @persist('toast')

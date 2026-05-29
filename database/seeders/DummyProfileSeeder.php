@@ -78,32 +78,6 @@ class DummyProfileSeeder extends Seeder
      */
     public function run(): void
     {
-//                $femaleNames = [
-//                    'Alice', 'Emma', 'Olivia', 'Sophia', 'Isabella', 'Mia', 'Charlotte', 'Amelia', 'Harper', 'Evelyn',
-//                    'Ava', 'Abigail', 'Emily', 'Elizabeth', 'Sofia', 'Avery', 'Ella', 'Scarlett', 'Grace', 'Chloe',
-//                    'Victoria', 'Riley', 'Aria', 'Lily', 'Aubrey', 'Zoey', 'Penelope', 'Lillian', 'Addison', 'Layla',
-//                    'Natalie', 'Camila', 'Hannah', 'Brooklyn', 'Zoe', 'Nora', 'Leah', 'Savannah', 'Audrey', 'Claire',
-//                    'Eleanor', 'Skylar', 'Ellie', 'Samantha', 'Stella', 'Paisley', 'Violet', 'Mila', 'Allison', 'Alexa',
-//                    'Anna', 'Sarah', 'Madelyn', 'Ariana', 'Aaliyah', 'Gabriella', 'Hailey', 'Autumn', 'Kaylee', 'Ruby',
-//                    'Serenity', 'Eva', 'Naomi', 'Piper', 'Lydia', 'Melanie', 'Brianna', 'Maya', 'Taylor', 'Katherine',
-//                    'Madison', 'Morgan', 'Kimberly', 'Hazel', 'Jessica', 'Gianna', 'Rebecca', 'Andrea', 'Faith', 'Mary',
-//                    'Isabelle', 'Josephine', 'Delilah', 'Nevaeh', 'Brooke', 'Paige', 'Sadie', 'Quinn', 'Phoebe', 'Sophie',
-//                    'Caroline', 'Natalia', 'Kylie', 'Nicole', 'Trinity', 'Molly', 'Valeria', 'Daisy', 'Amy', 'Melody'
-//                ];
-//
-//                $maleNames = [
-//                    'Charlie', 'Noah', 'Oliver', 'Elijah', 'James', 'William', 'Benjamin', 'Lucas', 'Henry', 'Alexander',
-//                    'Mason', 'Michael', 'Ethan', 'Daniel', 'Jacob', 'Logan', 'Jackson', 'Aiden', 'Samuel', 'Sebastian',
-//                    'Matthew', 'David', 'Joseph', 'Carter', 'Owen', 'Wyatt', 'John', 'Jack', 'Luke', 'Jayden',
-//                    'Dylan', 'Grayson', 'Levi', 'Isaac', 'Gabriel', 'Julian', 'Mateo', 'Anthony', 'Jaxon', 'Lincoln',
-//                    'Joshua', 'Christopher', 'Andrew', 'Theodore', 'Caleb', 'Ryan', 'Asher', 'Nathan', 'Thomas', 'Leo',
-//                    'Isaiah', 'Charles', 'Josiah', 'Hudson', 'Christian', 'Hunter', 'Connor', 'Eli', 'Ezra', 'Aaron',
-//                    'Landon', 'Adrian', 'Jonathan', 'Nolan', 'Jeremiah', 'Easton', 'Elias', 'Colton', 'Cameron', 'Carson',
-//                    'Robert', 'Angel', 'Maverick', 'Nicholas', 'Dominic', 'Jace', 'Brayden', 'Austin', 'Ian', 'Adam',
-//                    'Evan', 'Jose', 'Ezekiel', 'Tyler', 'Miles', 'Zachary', 'Axel', 'Chase', 'Parker', 'Kayden',
-//                    'Blake', 'Jason', 'Jordan', 'Declan', 'Eric', 'Wesley', 'Silas', 'Timothy', 'Brody', 'Cooper'
-//                ];
-
         if (!App::runningUnitTests()) {
             $femaleNames = [
                 'Alice', 'Emma', 'Olivia', 'Sophia', 'Isabella', 'Mia', 'Charlotte', 'Amelia', 'Harper', 'Evelyn',
@@ -111,6 +85,11 @@ class DummyProfileSeeder extends Seeder
                 'Victoria', 'Riley', 'Aria', 'Lily', 'Aubrey', 'Zoey', 'Penelope', 'Lillian', 'Addison', 'Layla',
                 'Natalie', 'Camila', 'Hannah', 'Brooklyn', 'Zoe', 'Nora', 'Leah', 'Savannah', 'Audrey', 'Claire',
                 'Eleanor', 'Skylar', 'Ellie', 'Samantha', 'Stella', 'Paisley', 'Violet', 'Mila', 'Allison', 'Alexa',
+                'Anna', 'Sarah', 'Madelyn', 'Ariana', 'Aaliyah', 'Gabriella', 'Hailey', 'Autumn', 'Kaylee', 'Ruby',
+                'Serenity', 'Eva', 'Naomi', 'Piper', 'Lydia', 'Melanie', 'Brianna', 'Maya', 'Taylor', 'Katherine',
+                'Madison', 'Morgan', 'Kimberly', 'Hazel', 'Jessica', 'Gianna', 'Rebecca', 'Andrea', 'Faith', 'Mary',
+                'Isabelle', 'Josephine', 'Delilah', 'Nevaeh', 'Brooke', 'Paige', 'Sadie', 'Quinn', 'Phoebe', 'Sophie',
+                'Caroline', 'Natalia', 'Kylie', 'Nicole', 'Trinity', 'Molly', 'Valeria', 'Daisy', 'Amy', 'Melody'
             ];
 
             $maleNames = [
@@ -119,6 +98,11 @@ class DummyProfileSeeder extends Seeder
                 'Matthew', 'David', 'Joseph', 'Carter', 'Owen', 'Wyatt', 'John', 'Jack', 'Luke', 'Jayden',
                 'Dylan', 'Grayson', 'Levi', 'Isaac', 'Gabriel', 'Julian', 'Mateo', 'Anthony', 'Jaxon', 'Lincoln',
                 'Joshua', 'Christopher', 'Andrew', 'Theodore', 'Caleb', 'Ryan', 'Asher', 'Nathan', 'Thomas', 'Leo',
+                'Isaiah', 'Charles', 'Josiah', 'Hudson', 'Christian', 'Hunter', 'Connor', 'Eli', 'Ezra', 'Aaron',
+                'Landon', 'Adrian', 'Jonathan', 'Nolan', 'Jeremiah', 'Easton', 'Elias', 'Colton', 'Cameron', 'Carson',
+                'Robert', 'Angel', 'Maverick', 'Nicholas', 'Dominic', 'Jace', 'Brayden', 'Austin', 'Ian', 'Adam',
+                'Evan', 'Jose', 'Ezekiel', 'Tyler', 'Miles', 'Zachary', 'Axel', 'Chase', 'Parker', 'Kayden',
+                'Blake', 'Jason', 'Jordan', 'Declan', 'Eric', 'Wesley', 'Silas', 'Timothy', 'Brody', 'Cooper'
             ];
         } else {
             $femaleNames = [
@@ -244,15 +228,17 @@ class DummyProfileSeeder extends Seeder
                     $rand = random_int(0, 99);
                     $pathToFile2 = public_path("sample_images/$path/$rand.jpg");
 
+                    $disk = config('filesystems.default');
+
                     $image
                         ->addMedia($pathToFile1)
                         ->preservingOriginal()
-                        ->toMediaCollection('profile_images');
+                        ->toMediaCollection('profile_images', $disk);
 
                     $image2
                         ->addMedia($pathToFile2)
                         ->preservingOriginal()
-                        ->toMediaCollection('profile_images');
+                        ->toMediaCollection('profile_images', $disk);
                 }
 
                 DB::commit();

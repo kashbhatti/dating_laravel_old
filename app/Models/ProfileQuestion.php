@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Spatie\Translatable\HasTranslations;
 
@@ -56,5 +57,12 @@ class ProfileQuestion extends Model
     public function profileAnswers(): MorphMany
     {
         return $this->morphMany(ProfileAnswer::class, 'answerable');
+    }
+
+    protected static function booted()
+    {
+        static::saved(function ($profileQuestion) {
+            Cache::forget('advanced_filters');
+        });
     }
 }

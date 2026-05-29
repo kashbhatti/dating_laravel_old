@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Class SaveHeight
  * Author: Kashif Bhatti
@@ -8,18 +9,19 @@
 namespace App\Actions\Customer;
 
 use App\Models\ProfileQuestion;
+use App\Models\User;
 
 class SaveHeightAction
 {
-    public function handle(int $height, int $userId): bool
+    public function handle(int $height, User $user): bool
     {
         $question = ProfileQuestion::whereSlug('height')->first();
         $question->profileAnswers()->updateOrCreate(
-            ['user_id' => $userId],
+            ['user_id' => $user->id],
             ['answer' => $height],
         );
 
-        (new ProfileCheckAction($userId));
+        (new ProfileCheckAction($user));
 
         return true;
     }

@@ -11,6 +11,7 @@ new class extends Component
     public string $first_name = '';
     public string $last_name = '';
     public string $email = '';
+    public bool $isActive;
 
     /**
      * Mount the component.
@@ -20,6 +21,7 @@ new class extends Component
         $this->first_name = Auth::user()->first_name ?? '';
         $this->last_name = Auth::user()->last_name ?? '';
         $this->email = Auth::user()->email;
+        $this->isActive = Auth::user()->profile->is_active;
     }
 
     /**
@@ -43,7 +45,10 @@ new class extends Component
 
         $user->save();
 
-        $this->dispatch('profile-updated', name: $user->name);
+        Flux::toast(
+            text: __('notification.account_updated'),
+            variant: 'success'
+        );
     }
 
     /**
@@ -63,34 +68,54 @@ new class extends Component
 
         Session::flash('status', 'verification-link-sent');
     }
+
+    public function updatedIsActive(): void
+    {
+        $user = Auth::user();
+        $profile = $user->profile;
+        $profile->is_active = $this->isActive;
+        $profile->save();
+
+        Flux::toast(
+            text: __('notification.visibility_updated'),
+            variant: 'success'
+        );
+    }
 }; ?>
 
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Account Information') }}
+            {{ __('ui.account_information') }}
         </h2>
 
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __("Update your account's information and email address.") }}
+            {{ __("ui.account_information_update") }}
         </p>
     </header>
 
+    <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+        <flux:field variant="inline">
+            <flux:label>{{ __('ui.profile_visibility') }}</flux:label>
+            <flux:switch wire:model.live.debounce="isActive" />
+        </flux:field>
+    </p>
+
     <form wire:submit="updateProfileInformation" class="mt-6 space-y-6">
         <div>
-            <x-input-label for="first_name" :value="__('First name')" />
+            <x-input-label for="first_name" :value="__('ui.first_name')" />
             <x-text-input wire:model="first_name" id="first_name" name="first_name" type="text" class="mt-1 block w-full" required autofocus autocomplete="first_name" />
             <x-input-error class="mt-2" :messages="$errors->get('first_name')" />
         </div>
 
         <div>
-            <x-input-label for="last_name" :value="__('Last name')" />
+            <x-input-label for="last_name" :value="__('ui.last_name')" />
             <x-text-input wire:model="last_name" id="last_name" name="last_name" type="text" class="mt-1 block w-full" required autofocus autocomplete="last_name" />
             <x-input-error class="mt-2" :messages="$errors->get('last_name')" />
         </div>
 
         <div>
-            <x-input-label for="email" :value="__('Email')" />
+            <x-input-label for="email" :value="__('ui.email')" />
             <x-text-input wire:model="email" id="email" name="email" type="email" class="mt-1 block w-full" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
@@ -114,10 +139,10 @@ new class extends Component
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <x-primary-button>{{ __('ui.save') }}</x-primary-button>
 
             <x-action-message class="me-3" on="profile-updated">
-                {{ __('Saved.') }}
+                {{ __('ui.saved') }}
             </x-action-message>
         </div>
     </form>

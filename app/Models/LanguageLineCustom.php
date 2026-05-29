@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
-use Spatie\TranslationLoader\LanguageLine;
+use Spatie\Translatable\HasTranslations;
 
 class LanguageLineCustom extends LanguageLine
 {
+    use HasTranslations;
+
     protected $table = 'language_lines';
 
-    protected $casts = ['text' => 'json'];
+    public array $translatable = ['text'];
 
+    protected $casts = ['text' => 'json'];
 }
